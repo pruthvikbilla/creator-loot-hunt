@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Loot Hunt — Interactive Prototype</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Presentation POV Switcher -->
+    <header class="topbar">
+      <div class="brand">Loot<span>Hunt</span></div>
+      <div class="pov-switch">
+        <button id="btn-fan-pov" class="active" onclick="switchPOV('fan')">Fan POV</button>
+        <button id="btn-creator-pov" onclick="switchPOV('creator')">Creator POV</button>
+      </div>
+    </header>
+
+    <!-- ================= FAN POV ================= -->
+    <main id="view-fan">
+      <!-- Screen 1: Discover Loot Games -->
+      <section id="fan-discover" class="screen active">
+        <div class="section-header">
+          <h2>Discover Loot Games</h2>
+          <span class="badge-user">Playing as <strong>@fan_demo</strong></span>
+        </div>
+        <div id="games-list" class="card-stack"></div>
+      </section>
+
+      <!-- Screen 2, 3, 4: Game Details, Clue & PIN Entry -->
+      <section id="fan-play" class="screen">
+        <button class="back-btn" onclick="showFanScreen('fan-discover')">← Back to Games</button>
+        <div id="play-container"></div>
+      </section>
+
+      <!-- Screen 5: Congratulations – Loot Claimed -->
+      <section id="fan-win" class="screen">
+        <div class="win-card">
+          <div class="pill-success">Verified Winner • Claim Confirmed</div>
+          <h2>Congratulations!<br>You Cracked the Code!</h2>
+          <img id="win-img" src="" alt="Prize" class="win-prize-img" />
+          <div class="summary-box">
+            <div class="row"><span>Prize</span><strong id="win-prize"></strong></div>
+            <div class="row"><span>Creator</span><strong id="win-creator"></strong></div>
+            <div class="row"><span>Claim ID</span><strong id="win-claim-id"></strong></div>
+          </div>
+          <button class="btn-primary" onclick="alert('Shipping & digital reward claim confirmed!')">Claim Loot</button>
+          <button class="btn-secondary" onclick="showFanScreen('fan-invite')">Share & Invite Friends</button>
+        </div>
+      </section>
+
+      <!-- Screen 6: Invite Friends -->
+      <section id="fan-invite" class="screen">
+        <button class="back-btn" onclick="showFanScreen('fan-discover')">← Back to Games</button>
+        <div class="card">
+          <h3>Invite Friends, Unlock Bonus Hints</h3>
+          <p class="muted">Share your referral link on social media to bring friends into the hunt.</p>
+          <div class="stat-row">
+            <div class="stat-box"><strong id="ref-count">7</strong><span>Friends Joined</span></div>
+            <div class="stat-box"><strong>+2</strong><span>Bonus Hints</span></div>
+          </div>
+          <div class="copy-row">
+            <input type="text" id="ref-link" value="loothunt.app/invite/fan_demo" readonly />
+            <button class="btn-primary small" onclick="copyInviteLink()">Copy</button>
+          </div>
+          <div class="social-grid">
+            <button class="social-btn" onclick="simulateReferral('WhatsApp')">WhatsApp</button>
+            <button class="social-btn" onclick="simulateReferral('Instagram')">Instagram</button>
+            <button class="social-btn" onclick="simulateReferral('Telegram')">Telegram</button>
+            <button class="social-btn" onclick="simulateReferral('X / Twitter')">X</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= CREATOR POV ================= -->
+    <main id="view-creator" style="display: none;">
+      <!-- Screen 7, 9, 10: Creator Dashboard & Live Analytics -->
+      <section id="creator-dashboard" class="screen active">
+        <div class="section-header">
+          <div>
+            <h2>Creator Dashboard</h2>
+            <span class="muted">@alexgaming • Verified Creator</span>
+          </div>
+          <button class="btn-primary small" onclick="showCreatorScreen('creator-create')">+ New Game</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><strong id="kpi-games">2</strong><span>Total Games</span></div>
+          <div class="kpi-card"><strong id="kpi-players">2,270</strong><span>Participants</span></div>
+          <div class="kpi-card"><strong class="accent">+640</strong><span>New Followers</span></div>
+          <div class="kpi-card"><strong id="kpi-referrals">455</strong><span>Referral Visits</span></div>
+        </div>
+
+        <div class="card">
+          <h3>Social Media Traffic Sources</h3>
+          <div class="bar-item"><span>Instagram (44%)</span><div class="bar"><div style="width: 44%"></div></div></div>
+          <div class="bar-item"><span>YouTube (31%)</span><div class="bar"><div style="width: 31%"></div></div></div>
+          <div class="bar-item"><span>X / Twitter (16%)</span><div class="bar"><div style="width: 16%"></div></div></div>
+          <div class="bar-item"><span>Facebook (9%)</span><div class="bar"><div style="width: 9%"></div></div></div>
+        </div>
+
+        <h3>Your Live & Completed Games</h3>
+        <div id="creator-games-list" class="card-stack"></div>
+      </section>
+
+      <!-- Screen 8: Create a Loot Game -->
+      <section id="creator-create" class="screen">
+        <button class="back-btn" onclick="showCreatorScreen('creator-dashboard')">← Back to Dashboard</button>
+        <div class="card">
+          <h3>Create a Loot Game</h3>
+          <form id="create-game-form" onsubmit="handleCreateGame(event)">
+            <label>Prize Name</label>
+            <input type="text" id="new-prize" placeholder="e.g., Signed Gaming Headset" required />
+
+            <label>Description</label>
+            <input type="text" id="new-desc" placeholder="Short description of the reward" required />
+
+            <label>Secret 4-Digit PIN</label>
+            <input type="text" id="new-pin" maxlength="4" pattern="\d{4}" placeholder="e.g., 1234" required />
+
+            <label>Clue for Fans</label>
+            <input type="text" id="new-clue" placeholder="e.g., Check my YouTube bio for my birth year" required />
+
+            <label>Extra Hint (Optional)</label>
+            <input type="text" id="new-hint" placeholder="e.g., Starts with 20..." />
+
+            <label>Max Attempts per Fan</label>
+            <input type="number" id="new-attempts" value="5" min="1" max="10" required />
+
+            <button type="submit" class="btn-primary" style="margin-top: 14px;">Publish Game</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+:root {
+  --bg: #0f111a;
+  --card: #181b28;
+  --border: #272b3f;
+  --text: #f3f4f8;
+  --muted: #9499b3;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --success: #10b981;
+  --danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: #090a0f;
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg);
+  min-height: 100vh;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  padding: 16px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.brand {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.pov-switch {
+  display: flex;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.pov-switch button {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pov-switch button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+
+.badge-user {
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--card);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.game-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.btn-primary {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-primary.small { width: auto; padding: 8px 14px; font-size: 0.82rem; margin-top: 0; }
+
+.btn-secondary {
+  width: 100%;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 11px;
+  border-radius: 10px;
+  font-weight: 600;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.clue-box {
+  background: #121521;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.pin-inputs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 14px 0;
+}
+
+.pin-inputs input {
+  width: 54px;
+  height: 58px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: #121521;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: #fff;
+}
+
+.feedback {
+  text-align: center;
+  font-size: 0.85rem;
+  margin-top: 8px;
+  color: var(--danger);
+}
+
+.win-card {
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--success);
+  border-radius: 16px;
+  padding: 20px 16px;
+}
+
+.pill-success {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--success);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.win-prize-img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 14px auto;
+}
+
+.summary-box {
+  background: #121521;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.summary-box .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 0.9rem;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.kpi-card strong {
+  display: block;
+  font-size: 1.35rem;
+  margin-bottom: 2px;
+}
+
+.kpi-card strong.accent { color: var(--success); }
+.kpi-card span { font-size: 0.8rem; color: var(--muted); }
+
+.bar-item { margin: 10px 0; font-size: 0.85rem; }
+.bar { background: #121521; height: 8px; border-radius: 999px; margin-top: 4px; overflow: hidden; }
+.bar div { background: var(--accent); height: 100%; border-radius: 999px; }
+
+form label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 10px 0 4px;
+}
+
+form input {
+  width: 100%;
+  padding: 10px;
+  background: #121521;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #fff;
+}
+
+.stat-row, .copy-row {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.stat-box {
+  flex: 1;
+  background: #121521;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stat-box strong { display: block; font-size: 1.2rem; }
+.stat-box span { font-size: 0.78rem; color: var(--muted); }
+
+.copy-row input {
+  flex: 1;
+  padding: 8px 10px;
+  background: #121521;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.social-btn {
+  background: #121521;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.status-pill {
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--success);
+}
+
+.status-pill.claimed {
+  background: rgba(148, 153, 179, 0.15);
+  color: var(--muted);
+}
